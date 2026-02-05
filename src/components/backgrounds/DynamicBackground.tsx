@@ -21,42 +21,42 @@ export function DynamicBackground({ theme }: DynamicBackgroundProps) {
 }
 function AuroraBackground() {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1.5 }}
       className="absolute inset-0"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-900 to-slate-950" />
-      <motion.div 
-        animate={{ 
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-800 to-slate-900" />
+      <motion.div
+        animate={{
           x: [0, 100, 0],
           y: [0, -50, 0],
           scale: [1, 1.2, 1],
           opacity: [0.3, 0.5, 0.3]
         }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-600/30 blur-[100px]"
+        className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-600/50 blur-[80px]"
       />
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           x: [0, -100, 0],
           y: [0, 50, 0],
           scale: [1, 1.3, 1],
           opacity: [0.2, 0.4, 0.2]
         }}
         transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-emerald-500/20 blur-[120px]"
+        className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-emerald-500/40 blur-[100px]"
       />
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           x: [0, 50, 0],
           y: [0, 100, 0],
           opacity: [0.2, 0.5, 0.2]
         }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 5 }}
-        className="absolute top-[20%] right-[20%] w-[40vw] h-[40vw] rounded-full bg-purple-500/20 blur-[90px]"
+        className="absolute top-[20%] right-[20%] w-[40vw] h-[40vw] rounded-full bg-purple-500/40 blur-[70px]"
       />
     </motion.div>
   );
