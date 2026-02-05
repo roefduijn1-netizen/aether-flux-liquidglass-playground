@@ -2,7 +2,6 @@ import React from 'react';
 import { LiquidSlider } from '@/components/ui/liquid-slider';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { BackgroundTheme } from '@/components/backgrounds/DynamicBackground';
 import { motion } from 'framer-motion';
 import { Palette, Layers, Droplets, Maximize, Sun } from 'lucide-react';
@@ -20,11 +19,11 @@ interface GlassControlsProps {
   currentTheme: BackgroundTheme;
   onThemeChange: (theme: BackgroundTheme) => void;
 }
-export function GlassControls({ 
-  settings, 
-  onSettingsChange, 
-  currentTheme, 
-  onThemeChange 
+export function GlassControls({
+  settings,
+  onSettingsChange,
+  currentTheme,
+  onThemeChange
 }: GlassControlsProps) {
   const updateSetting = (key: keyof GlassSettings, value: number) => {
     onSettingsChange({ ...settings, [key]: value });
@@ -54,8 +53,8 @@ export function GlassControls({
                   onClick={() => onThemeChange(theme)}
                   className={`
                     px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200
-                    ${currentTheme === theme 
-                      ? 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.3)]' 
+                    ${currentTheme === theme
+                      ? 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.3)]'
                       : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white'}
                   `}
                 >
@@ -111,6 +110,15 @@ export function GlassControls({
               step={2}
               onValueChange={([v]) => updateSetting('roundness', v)}
               valueDisplay={`${settings.roundness}px`}
+            />
+            <LiquidSlider
+              label="Shadow Intensity"
+              value={[settings.shadowIntensity]}
+              min={0}
+              max={100}
+              step={1}
+              onValueChange={([v]) => updateSetting('shadowIntensity', v)}
+              valueDisplay={`${settings.shadowIntensity}%`}
             />
           </div>
         </div>
